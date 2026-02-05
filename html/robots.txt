@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /config/
+Disallow: /includes/
+
+# Admin note:
+# Admin portal moved to subdomain: admin.site.htb
+# Old credentials might still work there

