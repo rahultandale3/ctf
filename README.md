@@ -6,6 +6,67 @@ markdown
 ## Initial Setup Commands
 
 ### 1. Start Apache2 and MySQL Services
+add to etc/hosts
+127.0.0.1    site.htb
+127.0.0.1    admin.site.htb
+
+Create Virtual Hosts Configuration
+bash
+
+# Disable default site
+sudo a2dissite 000-default.conf
+
+# Create main site config
+sudo nano /etc/apache2/sites-available/site.htb.conf
+
+<VirtualHost *:80>
+    ServerName site.htb
+    ServerAdmin webmaster@site.htb
+    DocumentRoot /var/www/html
+    
+    ErrorLog ${APACHE_LOG_DIR}/site_error.log
+    CustomLog ${APACHE_LOG_DIR}/site_access.log combined
+    
+    <Directory /var/www/html>
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+
+<VirtualHost *:80>
+    ServerName admin.site.htb
+    ServerAdmin admin@site.htb
+    DocumentRoot /var/www/admin
+    
+    ErrorLog ${APACHE_LOG_DIR}/admin_error.log
+    CustomLog ${APACHE_LOG_DIR}/admin_access.log combined
+    
+    <Directory /var/www/admin>
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        Require all granted
+    </Directory>
+    
+    <Directory /var/www/admin/uploads>
+        Options -Indexes
+        AllowOverride All
+        Require all granted
+    </Directory>
+</VirtualHost>
+
+Enable Apache Modules & Sites
+bash
+
+# Enable required modules
+sudo a2enmod rewrite
+sudo a2enmod headers
+
+# Enable the site
+sudo a2ensite site.htb.conf
+
+# Restart Apache
+sudo systemctl restart apache2
 ```bash
 # Start Apache2 web server
 sudo systemctl start apache2
