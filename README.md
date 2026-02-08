@@ -18,7 +18,7 @@ sudo a2dissite 000-default.conf
 
 # Create main site config
 sudo nano /etc/apache2/sites-available/site.htb.conf
-
+```
 <VirtualHost *:80>
     ServerName site.htb
     ServerAdmin webmaster@site.htb
@@ -54,6 +54,7 @@ sudo nano /etc/apache2/sites-available/site.htb.conf
         Require all granted
     </Directory>
 </VirtualHost>
+```
 
 Enable Apache Modules & Sites
 bash
@@ -67,6 +68,7 @@ sudo a2ensite site.htb.conf
 
 # Restart Apache
 sudo systemctl restart apache2
+```
 ```bash
 # Start Apache2 web server
 sudo systemctl start apache2
