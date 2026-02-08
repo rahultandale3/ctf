@@ -1,57 +1,97 @@
 <?php
 session_start();
 
+// Security headers
+header("X-Frame-Options: DENY");
+header("X-XSS-Protection: 1; mode=block");
+header("X-Content-Type-Options: nosniff");
+header("Referrer-Policy: strict-origin-when-cross-origin");
+
 // If already logged in, redirect to dashboard
-if(isset($_SESSION['admin'])) {
+if(isset($_SESSION['admin']) && isset($_SESSION['token'])) {
     header("Location: dashboard.php");
     exit();
 }
 
 $error = "";
+
 if($_SERVER['REQUEST_METHOD'] == 'POST') {
-    // VULNERABLE: SQL Injection here
-    $username = $_POST['username'];
-    $password = $_POST['password'];
+    // Get and sanitize inputs
+    $username = trim($_POST['username'] ?? '');
+    $password = $_POST['password'] ?? '';
     
-    // Debug mode
-    if(isset($_GET['debug'])) {
-        echo "<!-- Debug: Username: $username, Password: $password -->";
-    }
-    
-    // CTF: Accept any SQL injection
-    // Check for common SQL injection patterns
-    $sqlInjectionPatterns = [
-        "' OR '1'='1",
-        "' OR '1'='1' --",
-        "' OR 1=1 --",
-        "admin' --",
-        "' OR 'a'='a",
-        "' OR 1=1 LIMIT 1 --"
-    ];
-    
-    $isSQLi = false;
-    foreach($sqlInjectionPatterns as $pattern) {
-        if(stripos($username, $pattern) !== false) {
-            $isSQLi = true;
-            break;
+    // Validate inputs
+    if(empty($username) || empty($password)) {
+        $error = "Username and password are required";
+    } elseif(strlen($username) > 50 || strlen($password) > 100) {
+        $error = "Invalid input length";
+    } else {
+        // Database connection
+        try {
+            $pdo = new PDO(
+                'mysql:host=localhost;dbname=admin_portal;charset=utf8mb4',
+                'admin_portal_user',
+                'SecurePassword123!',
+                [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_EMULATE_PREPARES => false,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+                ]
+            );
+            
+            // Prepare SQL statement with parameterized query
+            $stmt = $pdo->prepare("SELECT id, username, password_hash, role, last_login FROM admin_users WHERE username = ? AND active = 1 LIMIT 1");
+            $stmt->execute([$username]);
+            $user = $stmt->fetch();
+            
+            if($user && password_verify($password, $user['password_hash'])) {
+                // Successful login
+                $_SESSION['admin'] = [
+                    'id' => $user['id'],
+                    'username' => $user['username'],
+                    'role' => $user['role']
+                ];
+                
+                // Generate secure session token
+                $_SESSION['token'] = bin2hex(random_bytes(32));
+                $_SESSION['login_time'] = time();
+                $_SESSION['ip_address'] = $_SERVER['REMOTE_ADDR'];
+                $_SESSION['user_agent'] = $_SERVER['HTTP_USER_AGENT'];
+                
+                // Update last login time
+                $updateStmt = $pdo->prepare("UPDATE admin_users SET last_login = NOW(), login_count = login_count + 1 WHERE id = ?");
+                $updateStmt->execute([$user['id']]);
+                
+                // Log login attempt
+                $logStmt = $pdo->prepare("INSERT INTO login_logs (user_id, ip_address, success) VALUES (?, ?, 1)");
+                $logStmt->execute([$user['id'], $_SERVER['REMOTE_ADDR']]);
+                
+                header("Location: dashboard.php");
+                exit();
+            } else {
+                // Failed login
+                $error = "Invalid credentials";
+                
+                // Log failed attempt
+                try {
+                    $logStmt = $pdo->prepare("INSERT INTO login_logs (username, ip_address, success, failure_reason) VALUES (?, ?, 0, ?)");
+                    $logStmt->execute([$username, $_SERVER['REMOTE_ADDR'], 'invalid_credentials']);
+                } catch(Exception $e) {
+                    // Silently fail logging
+                }
+            }
+            
+            $pdo = null; // Close connection
+            
+        } catch(PDOException $e) {
+            // Generic error message (don't expose DB details)
+            error_log("Database error: " . $e->getMessage());
+            $error = "System error. Please try again later.";
         }
     }
     
-    if($isSQLi) {
-        // SQL Injection successful
-        $_SESSION['admin'] = $username;
-        $_SESSION['login_time'] = time();
-        header("Location: dashboard.php");
-        exit();
-    } elseif($username === 'admin' && $password === 'password123') {
-        // Default credentials (for testing)
-        $_SESSION['admin'] = 'admin';
-        $_SESSION['login_time'] = time();
-        header("Location: dashboard.php");
-        exit();
-    } else {
-        $error = "Invalid credentials!";
-    }
+    // Add delay to prevent brute force
+    sleep(1);
 }
 ?>
 <!DOCTYPE html>
@@ -59,14 +99,14 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login - TechNova</title>
+    <title>Admin Login</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
         body {
@@ -174,36 +214,21 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
             gap: 10px;
         }
         
-        .hint {
-            background: rgba(245, 158, 11, 0.1);
-            border: 1px solid rgba(245, 158, 11, 0.3);
+        .security-note {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
             padding: 15px;
             border-radius: 10px;
             margin-top: 30px;
             font-size: 13px;
-            color: #92400e;
+            color: #065f46;
         }
         
-        .hint h4 {
+        .security-note h4 {
             margin-bottom: 8px;
             display: flex;
             align-items: center;
             gap: 8px;
-        }
-        
-        .debug-link {
-            text-align: center;
-            margin-top: 20px;
-        }
-        
-        .debug-link a {
-            color: #6b7280;
-            text-decoration: none;
-            font-size: 13px;
-        }
-        
-        .debug-link a:hover {
-            color: #7c3aed;
         }
     </style>
 </head>
@@ -212,24 +237,24 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
         <div class="logo">
             <i class="fas fa-shield-alt"></i>
             <h1>Admin Portal</h1>
-            <p>TechNova Internal Systems</p>
+            <p>Secure Authentication Required</p>
         </div>
         
         <?php if($error): ?>
         <div class="error">
-            <i class="fas fa-exclamation-triangle"></i> <?php echo htmlspecialchars($error); ?>
+            <i class="fas fa-exclamation-circle"></i> <?php echo htmlspecialchars($error); ?>
         </div>
         <?php endif; ?>
         
-        <form method="POST" action="">
+        <form method="POST" action="" id="loginForm">
             <div class="form-group">
                 <label for="username"><i class="fas fa-user"></i> Username</label>
-                <input type="text" id="username" name="username" placeholder="Enter admin username" required>
+                <input type="text" id="username" name="username" placeholder="Enter username" required maxlength="50">
             </div>
             
             <div class="form-group">
                 <label for="password"><i class="fas fa-lock"></i> Password</label>
-                <input type="password" id="password" name="password" placeholder="Enter password" required>
+                <input type="password" id="password" name="password" placeholder="Enter password" required maxlength="100">
             </div>
             
             <button type="submit" class="btn-login">
@@ -237,22 +262,9 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
             </button>
         </form>
         
-        <div class="hint">
-            <h4><i class="fas fa-lightbulb"></i> CTF Hint</h4>
-            <p>This login form is vulnerable to SQL Injection. Try common payloads like:</p>
-            <p><code>' OR '1'='1</code> (username) - leave password empty or anything</p>
-            <p><code>admin'--</code> (username) - password doesn't matter</p>
-            <p>Debug mode available: Add <code>?debug=1</code> to URL</p>
-        </div>
-        
-        <div class="debug-link">
-            <a href="?debug=1">Enable Debug Mode</a>
-        </div>
-        
-        <!-- Test login for quick access -->
-        <div style="margin-top: 20px; font-size: 12px; color: #666; text-align: center;">
-            <p>Test credentials: admin / password123</p>
-            <p>Or use SQLi: ' OR '1'='1 (any password)</p>
+        <div class="security-note">
+            <h4><i class="fas fa-shield-alt"></i> Security Notice</h4>
+            <p>All login attempts are logged and monitored. Unauthorized access is prohibited.</p>
         </div>
     </div>
     
@@ -260,20 +272,32 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
         // Auto-focus on username field
         document.getElementById('username').focus();
         
-        // Show debug info if in URL
-        const urlParams = new URLSearchParams(window.location.search);
-        if(urlParams.has('debug')) {
-            document.querySelector('.hint').innerHTML += 
-                '<p style="margin-top:10px;color:#7c3aed;"><strong>Debug:</strong> SQL Injection patterns detected: <code>\' OR \'1\'=\'1</code>, <code>\' OR 1=1 --</code>, etc.</p>';
-        }
-        
-        // Auto-fill SQLi payload for testing
-        document.addEventListener('DOMContentLoaded', function() {
-            const urlParams = new URLSearchParams(window.location.search);
-            if(urlParams.has('test')) {
-                document.getElementById('username').value = "' OR '1'='1";
-                document.getElementById('password').value = "test";
+        // Form validation
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+            
+            // Basic client-side validation
+            if(username.length > 50 || password.length > 100) {
+                e.preventDefault();
+                alert('Input too long');
+                return false;
             }
+            
+            // Check for suspicious characters
+            const suspiciousPatterns = /[<>'"\\;()]/;
+            if(suspiciousPatterns.test(username) || suspiciousPatterns.test(password)) {
+                e.preventDefault();
+                document.querySelector('.error').innerHTML = 
+                    '<i class="fas fa-exclamation-circle"></i> Invalid characters detected';
+                document.querySelector('.error').style.display = 'block';
+                return false;
+            }
+            
+            // Disable button to prevent double submission
+            const submitBtn = document.querySelector('.btn-login');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
         });
     </script>
 </body>

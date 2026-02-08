@@ -10,7 +10,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         :root {
@@ -21,6 +21,7 @@
             --light: #f9fafb;
             --gray: #6b7280;
             --success: #10b981;
+            --danger: #ef4444;
         }
 
         body {
@@ -32,7 +33,7 @@
         /* Header Styles */
         header {
             background: white;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             position: sticky;
             top: 0;
             z-index: 1000;
@@ -41,7 +42,7 @@
         .top-bar {
             background: var(--dark);
             color: white;
-            padding: 10px 0;
+            padding: 8px 0;
             font-size: 14px;
         }
 
@@ -60,14 +61,14 @@
             align-items: center;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 15px 20px;
         }
 
         .logo {
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 700;
             color: var(--primary);
             text-decoration: none;
@@ -86,30 +87,32 @@
 
         .search-bar input {
             width: 100%;
-            padding: 14px 20px;
-            border: 2px solid #e5e7eb;
-            border-radius: 50px;
-            font-size: 16px;
+            padding: 12px 20px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
             transition: all 0.3s;
+            background: #f8fafc;
         }
 
         .search-bar input:focus {
             outline: none;
             border-color: var(--primary);
+            background: white;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
         }
 
         .search-bar button {
             position: absolute;
-            right: 10px;
+            right: 8px;
             top: 50%;
             transform: translateY(-50%);
             background: var(--primary);
             color: white;
             border: none;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
+            border-radius: 6px;
+            width: 36px;
+            height: 36px;
             cursor: pointer;
             transition: background 0.3s;
         }
@@ -121,30 +124,42 @@
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 25px;
+            gap: 20px;
         }
 
         .header-icon {
             position: relative;
             cursor: pointer;
             color: var(--dark);
-            font-size: 22px;
+            font-size: 20px;
             transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
         }
 
         .header-icon:hover {
             color: var(--primary);
+            background: #f1f5f9;
+        }
+
+        .header-icon span {
+            font-size: 14px;
+            font-weight: 500;
         }
 
         .cart-count {
             position: absolute;
-            top: -8px;
-            right: -8px;
+            top: -5px;
+            right: -5px;
             background: var(--accent);
             color: white;
-            font-size: 12px;
-            width: 20px;
-            height: 20px;
+            font-size: 11px;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -167,15 +182,15 @@
         .nav-links {
             display: flex;
             list-style: none;
-            gap: 35px;
-            padding: 15px 0;
+            gap: 30px;
+            padding: 12px 0;
         }
 
         .nav-links a {
             text-decoration: none;
             color: var(--dark);
             font-weight: 500;
-            font-size: 16px;
+            font-size: 15px;
             transition: color 0.3s;
             position: relative;
         }
@@ -187,7 +202,7 @@
         .nav-links a::after {
             content: '';
             position: absolute;
-            bottom: -5px;
+            bottom: -10px;
             left: 0;
             width: 0;
             height: 2px;
@@ -203,7 +218,7 @@
         .hero {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
-            padding: 80px 0;
+            padding: 60px 0;
             position: relative;
             overflow: hidden;
         }
@@ -223,15 +238,15 @@
         }
 
         .hero h1 {
-            font-size: 48px;
+            font-size: 42px;
             font-weight: 700;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             line-height: 1.2;
         }
 
         .hero p {
-            font-size: 18px;
-            margin-bottom: 30px;
+            font-size: 16px;
+            margin-bottom: 25px;
             opacity: 0.9;
         }
 
@@ -239,11 +254,11 @@
             display: inline-block;
             background: var(--accent);
             color: white;
-            padding: 15px 35px;
-            border-radius: 50px;
+            padding: 12px 30px;
+            border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 16px;
+            font-size: 15px;
             transition: all 0.3s;
             border: none;
             cursor: pointer;
@@ -252,7 +267,7 @@
         .cta-button:hover {
             background: #d97706;
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
         }
 
         .hero-image {
@@ -267,22 +282,22 @@
 
         @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
+            50% { transform: translateY(-15px); }
         }
 
         /* Categories Section */
         .categories {
-            padding: 80px 0;
+            padding: 60px 0;
             background: white;
         }
 
         .section-title {
             text-align: center;
-            margin-bottom: 50px;
+            margin-bottom: 40px;
         }
 
         .section-title h2 {
-            font-size: 36px;
+            font-size: 32px;
             color: var(--dark);
             margin-bottom: 10px;
         }
@@ -291,12 +306,13 @@
             color: var(--gray);
             max-width: 600px;
             margin: 0 auto;
+            font-size: 16px;
         }
 
         .category-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
+            gap: 25px;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
@@ -304,54 +320,54 @@
 
         .category-card {
             background: white;
-            border-radius: 15px;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
             transition: all 0.3s;
-            position: relative;
+            border: 1px solid #e5e7eb;
         }
 
         .category-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
         }
 
         .category-img {
-            height: 200px;
+            height: 180px;
             background: linear-gradient(45deg, #e0f2fe, #fef3c7);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 60px;
+            font-size: 50px;
             color: var(--primary);
         }
 
         .category-content {
-            padding: 25px;
+            padding: 20px;
         }
 
         .category-content h3 {
-            font-size: 20px;
-            margin-bottom: 10px;
+            font-size: 18px;
+            margin-bottom: 8px;
             color: var(--dark);
         }
 
         .category-content p {
             color: var(--gray);
             font-size: 14px;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         /* Featured Products */
         .featured-products {
-            padding: 80px 0;
+            padding: 60px 0;
             background: #f8fafc;
         }
 
         .product-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
@@ -359,31 +375,32 @@
 
         .product-card {
             background: white;
-            border-radius: 15px;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
             transition: all 0.3s;
+            border: 1px solid #e5e7eb;
         }
 
         .product-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
         }
 
         .product-badge {
             position: absolute;
-            top: 15px;
-            left: 15px;
+            top: 12px;
+            left: 12px;
             background: var(--success);
             color: white;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 11px;
             font-weight: 600;
         }
 
         .product-img {
-            height: 220px;
+            height: 200px;
             background: #f1f5f9;
             display: flex;
             align-items: center;
@@ -392,219 +409,109 @@
         }
 
         .product-img i {
-            font-size: 80px;
+            font-size: 70px;
             color: var(--primary);
         }
 
         .product-content {
-            padding: 25px;
+            padding: 20px;
         }
 
         .product-category {
             color: var(--gray);
-            font-size: 14px;
+            font-size: 13px;
             margin-bottom: 5px;
         }
 
         .product-title {
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 600;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             color: var(--dark);
         }
 
         .product-rating {
             color: var(--accent);
-            margin-bottom: 15px;
+            margin-bottom: 12px;
+            font-size: 14px;
         }
 
         .product-price {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
+            gap: 8px;
+            margin-bottom: 15px;
         }
 
         .current-price {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 700;
             color: var(--primary);
         }
 
         .original-price {
-            font-size: 16px;
+            font-size: 14px;
             color: var(--gray);
             text-decoration: line-through;
         }
 
         .add-to-cart {
             width: 100%;
-            padding: 12px;
+            padding: 10px;
             background: var(--primary);
             color: white;
             border: none;
-            border-radius: 8px;
+            border-radius: 6px;
             font-weight: 600;
             cursor: pointer;
             transition: background 0.3s;
+            font-size: 14px;
         }
 
         .add-to-cart:hover {
             background: var(--secondary);
         }
 
-        /* Login Modal */
-        .login-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-content {
-            background: white;
-            border-radius: 20px;
-            width: 90%;
-            max-width: 450px;
-            padding: 40px;
-            position: relative;
-            animation: modalSlide 0.3s ease-out;
-        }
-
-        @keyframes modalSlide {
-            from {
-                opacity: 0;
-                transform: translateY(-50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            font-size: 24px;
-            cursor: pointer;
-            color: var(--gray);
-        }
-
-        .modal-title {
-            text-align: center;
-            margin-bottom: 30px;
-            color: var(--dark);
-        }
-
-        .modal-title h2 {
-            font-size: 28px;
-            margin-bottom: 10px;
-        }
-
-        .login-form {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .form-group label {
-            font-weight: 500;
-            color: var(--dark);
-        }
-
-        .form-group input {
-            padding: 15px;
-            border: 2px solid #e5e7eb;
-            border-radius: 10px;
-            font-size: 16px;
-            transition: all 0.3s;
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        .login-btn {
-            background: var(--primary);
-            color: white;
-            padding: 15px;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.3s;
-            margin-top: 10px;
-        }
-
-        .login-btn:hover {
-            background: var(--secondary);
-        }
-
-        .form-footer {
-            text-align: center;
-            margin-top: 20px;
-            color: var(--gray);
-            font-size: 14px;
-        }
-
-        .form-footer a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
         /* Footer */
         footer {
             background: var(--dark);
             color: white;
-            padding: 60px 0 30px;
+            padding: 50px 0 20px;
         }
 
         .footer-content {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
         .footer-col h3 {
-            font-size: 20px;
-            margin-bottom: 20px;
+            font-size: 18px;
+            margin-bottom: 15px;
             color: white;
         }
 
         .footer-col p {
             color: #9ca3af;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.6;
         }
 
         .social-links {
             display: flex;
-            gap: 15px;
+            gap: 12px;
         }
 
         .social-links a {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 40px;
-            height: 40px;
+            width: 36px;
+            height: 36px;
             background: rgba(255, 255, 255, 0.1);
             border-radius: 50%;
             color: white;
@@ -614,7 +521,7 @@
 
         .social-links a:hover {
             background: var(--primary);
-            transform: translateY(-3px);
+            transform: translateY(-2px);
         }
 
         .footer-links {
@@ -622,13 +529,14 @@
         }
 
         .footer-links li {
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         .footer-links a {
             color: #9ca3af;
             text-decoration: none;
             transition: color 0.3s;
+            font-size: 14px;
         }
 
         .footer-links a:hover {
@@ -637,18 +545,18 @@
 
         .copyright {
             text-align: center;
-            padding-top: 40px;
-            margin-top: 40px;
+            padding-top: 30px;
+            margin-top: 30px;
             border-top: 1px solid #374151;
             color: #9ca3af;
-            font-size: 14px;
+            font-size: 13px;
         }
 
         /* Responsive */
         @media (max-width: 768px) {
             .main-header .container {
                 flex-direction: column;
-                gap: 20px;
+                gap: 15px;
             }
             
             .search-bar {
@@ -662,47 +570,18 @@
             }
             
             .hero h1 {
-                font-size: 36px;
+                font-size: 32px;
             }
             
             .nav-links {
                 flex-wrap: wrap;
                 justify-content: center;
-                gap: 20px;
+                gap: 15px;
             }
-        }
-
-        /* CTF Hidden Elements */
-        .ctf-hint {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: var(--dark);
-            color: white;
-            padding: 15px;
-            border-radius: 10px;
-            font-size: 12px;
-            max-width: 300px;
-            opacity: 0.9;
-            z-index: 1000;
-            display: none;
-        }
-
-        .ctf-trigger {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            background: var(--accent);
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 1000;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            
+            .header-icon span {
+                display: none;
+            }
         }
     </style>
 </head>
@@ -715,33 +594,37 @@
                     <i class="fas fa-shipping-fast"></i> Free shipping on orders over $99
                 </div>
                 <div class="top-links">
-                    <a href="#" style="color: white; margin-right: 15px;"><i class="fas fa-headset"></i> Support</a>
-                    <a href="#" style="color: white;"><i class="fas fa-map-marker-alt"></i> Store Locator</a>
+                    <a href="#" style="color: white; margin-right: 15px; font-size: 13px; text-decoration: none;">
+                        <i class="fas fa-headset"></i> Customer Support
+                    </a>
                 </div>
             </div>
         </div>
         
         <div class="main-header">
             <div class="container">
-                <a href="/" class="logo">
+                <a href="index.php" class="logo">
                     <i class="fas fa-laptop"></i>
                     <span>TechNova</span>
                 </a>
                 
                 <div class="search-bar">
-                    <input type="text" placeholder="Search for products, brands, and categories...">
+                    <input type="text" placeholder="Search products...">
                     <button><i class="fas fa-search"></i></button>
                 </div>
                 
                 <div class="header-actions">
-                    <div class="header-icon" onclick="toggleLoginModal()">
+                    <a href="login.php" class="header-icon">
                         <i class="fas fa-user"></i>
-                    </div>
+                        <span>Account</span>
+                    </a>
                     <div class="header-icon">
                         <i class="fas fa-heart"></i>
+                        <span>Wishlist</span>
                     </div>
                     <div class="header-icon">
                         <i class="fas fa-shopping-cart"></i>
+                        <span>Cart</span>
                         <span class="cart-count">3</span>
                     </div>
                 </div>
@@ -753,8 +636,8 @@
                 <ul class="nav-links">
                     <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
                     <li><a href="#"><i class="fas fa-laptop"></i> Laptops</a></li>
-                    <li><a href="#"><i class="fas fa-mobile-alt"></i> Smartphones</a></li>
-                    <li><a href="#"><i class="fas fa-tv"></i> TVs & Monitors</a></li>
+                    <li><a href="#"><i class="fas fa-mobile-alt"></i> Phones</a></li>
+                    <li><a href="#"><i class="fas fa-tv"></i> TVs</a></li>
                     <li><a href="#"><i class="fas fa-headphones"></i> Audio</a></li>
                     <li><a href="#"><i class="fas fa-gamepad"></i> Gaming</a></li>
                     <li><a href="#"><i class="fas fa-bolt"></i> Smart Home</a></li>
@@ -768,19 +651,19 @@
     <section class="hero">
         <div class="container">
             <div class="hero-content">
-                <h1>Experience the Future of Technology Today</h1>
-                <p>Discover the latest innovations in electronics with exclusive deals, premium quality, and expert support. Shop with confidence at TechNova.</p>
-                <button class="cta-button">Shop Now <i class="fas fa-arrow-right"></i></button>
-                <div style="margin-top: 30px;">
-                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <h1>Experience Cutting-Edge Technology</h1>
+                <p>Discover the latest electronics with premium quality, exclusive deals, and expert support. Your trusted destination for all tech needs.</p>
+                <a href="login.php" class="cta-button">Create Account <i class="fas fa-user-plus"></i></a>
+                <div style="margin-top: 25px;">
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px;">
                         <div><i class="fas fa-shield-alt"></i> 2-Year Warranty</div>
                         <div><i class="fas fa-shipping-fast"></i> Free Shipping</div>
-                        <div><i class="fas fa-undo"></i> 30-Day Returns</div>
+                        <div><i class="fas fa-undo"></i> Easy Returns</div>
                     </div>
                 </div>
             </div>
             <div class="hero-image">
-                <i class="fas fa-laptop" style="font-size: 300px; color: rgba(255,255,255,0.1);"></i>
+                <i class="fas fa-laptop" style="font-size: 280px; color: rgba(255,255,255,0.15);"></i>
             </div>
         </div>
     </section>
@@ -789,7 +672,7 @@
     <section class="categories">
         <div class="section-title">
             <h2>Shop by Category</h2>
-            <p>Find exactly what you need from our wide range of electronics</p>
+            <p>Find exactly what you're looking for from our extensive collection</p>
         </div>
         <div class="category-grid">
             <div class="category-card">
@@ -797,9 +680,9 @@
                     <i class="fas fa-laptop"></i>
                 </div>
                 <div class="category-content">
-                    <h3>Laptops & Computers</h3>
-                    <p>From gaming rigs to business laptops</p>
-                    <a href="#" style="color: var(--primary); font-weight: 600;">Shop Now →</a>
+                    <h3>Computers & Laptops</h3>
+                    <p>Powerful machines for work and play</p>
+                    <a href="#" style="color: var(--primary); font-weight: 600; font-size: 14px;">Browse →</a>
                 </div>
             </div>
             
@@ -810,7 +693,7 @@
                 <div class="category-content">
                     <h3>Smartphones</h3>
                     <p>Latest models from top brands</p>
-                    <a href="#" style="color: var(--primary); font-weight: 600;">Shop Now →</a>
+                    <a href="#" style="color: var(--primary); font-weight: 600; font-size: 14px;">Browse →</a>
                 </div>
             </div>
             
@@ -819,9 +702,9 @@
                     <i class="fas fa-headphones"></i>
                 </div>
                 <div class="category-content">
-                    <h3>Audio & Headphones</h3>
-                    <p>Immerse yourself in sound</p>
-                    <a href="#" style="color: var(--primary); font-weight: 600;">Shop Now →</a>
+                    <h3>Audio Equipment</h3>
+                    <p>Immersive sound experiences</p>
+                    <a href="#" style="color: var(--primary); font-weight: 600; font-size: 14px;">Browse →</a>
                 </div>
             </div>
             
@@ -830,9 +713,9 @@
                     <i class="fas fa-gamepad"></i>
                 </div>
                 <div class="category-content">
-                    <h3>Gaming</h3>
+                    <h3>Gaming Gear</h3>
                     <p>Consoles, PCs & accessories</p>
-                    <a href="#" style="color: var(--primary); font-weight: 600;">Shop Now →</a>
+                    <a href="#" style="color: var(--primary); font-weight: 600; font-size: 14px;">Browse →</a>
                 </div>
             </div>
         </div>
@@ -859,7 +742,7 @@
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star-half-alt"></i>
-                        <span style="color: var(--gray); margin-left: 5px;">(128 reviews)</span>
+                        <span style="color: var(--gray); margin-left: 5px; font-size: 13px;">(128)</span>
                     </div>
                     <div class="product-price">
                         <div class="current-price">$1,299.99</div>
@@ -883,7 +766,7 @@
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
-                        <span style="color: var(--gray); margin-left: 5px;">(89 reviews)</span>
+                        <span style="color: var(--gray); margin-left: 5px; font-size: 13px;">(89)</span>
                     </div>
                     <div class="product-price">
                         <div class="current-price">$999.99</div>
@@ -898,14 +781,14 @@
                 </div>
                 <div class="product-content">
                     <div class="product-category">Audio</div>
-                    <div class="product-title">SoundMax Wireless Headphones</div>
+                    <div class="product-title">SoundMax Wireless</div>
                     <div class="product-rating">
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
-                        <span style="color: var(--gray); margin-left: 5px;">(256 reviews)</span>
+                        <span style="color: var(--gray); margin-left: 5px; font-size: 13px;">(256)</span>
                     </div>
                     <div class="product-price">
                         <div class="current-price">$249.99</div>
@@ -928,7 +811,7 @@
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star"></i>
                         <i class="fas fa-star-half-alt"></i>
-                        <span style="color: var(--gray); margin-left: 5px;">(73 reviews)</span>
+                        <span style="color: var(--gray); margin-left: 5px; font-size: 13px;">(73)</span>
                     </div>
                     <div class="product-price">
                         <div class="current-price">$79.99</div>
@@ -938,36 +821,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Login Modal -->
-    <div id="loginModal" class="login-modal">
-        <div class="modal-content">
-            <span class="close-modal" onclick="toggleLoginModal()">&times;</span>
-            <div class="modal-title">
-                <h2>Welcome Back</h2>
-                <p>Sign in to your TechNova account</p>
-            </div>
-            
-            <form id="loginForm" class="login-form" method="POST" action="">
-                <div class="form-group">
-                    <label for="username">Email or Username</label>
-                    <input type="text" id="username" name="username" placeholder="Enter your email or username" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
-                </div>
-                
-                <button type="submit" class="login-btn">Sign In</button>
-                
-                <div class="form-footer">
-                    <p>Don't have an account? <a href="#">Sign up here</a></p>
-                    <p><a href="#">Forgot password?</a></p>
-                </div>
-            </form>
-        </div>
-    </div>
 
     <!-- Footer -->
     <footer>
@@ -988,8 +841,8 @@
                 <ul class="footer-links">
                     <li><a href="#">About Us</a></li>
                     <li><a href="#">Contact Us</a></li>
-                    <li><a href="#">Shipping Policy</a></li>
-                    <li><a href="#">Return Policy</a></li>
+                    <li><a href="login.php">Login</a></li>
+                    <li><a href="login.php">Sign Up</a></li>
                     <li><a href="#">Privacy Policy</a></li>
                     <li><a href="#">Terms & Conditions</a></li>
                 </ul>
@@ -1017,56 +870,11 @@
         
         <div class="copyright">
             <p>&copy; 2024 TechNova Electronics. All rights reserved.</p>
-            <p style="margin-top: 10px; font-size: 12px;">Prices and availability are subject to change.</p>
+            <p style="margin-top: 5px; font-size: 12px;">Prices and availability are subject to change.</p>
         </div>
     </footer>
 
-    <!-- CTF Hidden Elements -->
-    <div class="ctf-trigger" onclick="toggleHint()">
-        <i class="fas fa-question"></i>
-    </div>
-    
-    <div id="ctfHint" class="ctf-hint">
-        <strong>💡 CTF Challenge Hint</strong><br>
-        <p>This e-commerce site has an employee portal. Check standard disclosure files like <code>robots.txt</code> to find hidden administrative interfaces.</p>
-        <p><small>Hint: Look for what websites expose about their structure.</small></p>
-    </div>
-
     <script>
-        // Login Modal Functions
-        function toggleLoginModal() {
-            const modal = document.getElementById('loginModal');
-            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
-        }
-
-        // Close modal when clicking outside
-        window.onclick = function(event) {
-            const modal = document.getElementById('loginModal');
-            if (event.target === modal) {
-                modal.style.display = 'none';
-            }
-        }
-
-        // Login Form Submission (CTF Feature)
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-            
-            // Simple validation for CTF
-            if (username && password) {
-                alert('Login functionality is part of the CTF challenge. Hint: Check robots.txt file for admin portal.');
-                toggleLoginModal();
-            }
-        });
-
-        // CTF Hint Toggle
-        function toggleHint() {
-            const hint = document.getElementById('ctfHint');
-            hint.style.display = hint.style.display === 'block' ? 'none' : 'block';
-        }
-
         // Cart animation
         const cartButtons = document.querySelectorAll('.add-to-cart');
         cartButtons.forEach(button => {
@@ -1086,6 +894,21 @@
             });
         });
 
+        // Search functionality
+        document.querySelector('.search-bar button').addEventListener('click', function() {
+            const searchTerm = document.querySelector('.search-bar input').value;
+            if (searchTerm.trim()) {
+                alert('Searching for: ' + searchTerm);
+            }
+        });
+
+        // Add Enter key support for search
+        document.querySelector('.search-bar input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('.search-bar button').click();
+            }
+        });
+
         // Product hover effects
         const productCards = document.querySelectorAll('.product-card');
         productCards.forEach(card => {
@@ -1099,32 +922,6 @@
                 const icon = this.querySelector('.product-img i');
                 icon.style.transform = 'scale(1)';
             });
-        });
-
-        // Smooth scrolling for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
-
-        // Search functionality
-        document.querySelector('.search-bar button').addEventListener('click', function() {
-            const searchTerm = document.querySelector('.search-bar input').value;
-            if (searchTerm) {
-                alert('Search functionality demo. You searched for: ' + searchTerm);
-            }
-        });
-
-        // Add Enter key support for search
-        document.querySelector('.search-bar input').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                document.querySelector('.search-bar button').click();
-            }
         });
     </script>
 </body>
